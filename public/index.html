@@ -558,6 +558,8 @@
       box-shadow: 0 18px 65px rgba(0, 0, 0, .32);
       --hero-shift: 0px;
     }
+    .hero-art { --smoke-shift: 0px; --smoke-drift: 0px; isolation: isolate; }
+    .hero-art .hero-smoke, .hero-art .hero-halo, .hero-art .hero-stripes { display: none; }
     .hero-art img {
       display: block;
       width: 100%;
@@ -566,6 +568,43 @@
       object-position: center 30%;
       transform: translate3d(0, var(--hero-shift), 0) scale(1.09);
       transform-origin: center;
+    }
+    /* Separate layers retain the original portrait pixels. Only the smoke travels quickly. */
+    @supports (clip-path: url("#hero-person-mask")) {
+      .hero-art { background: radial-gradient(ellipse at center, #06416b, #01080e 79%); }
+      .hero-art .hero-smoke {
+        display: block;
+        position: absolute;
+        inset: -45% -12%;
+        background: url("/hero-blue-smoke.webp") center / cover no-repeat;
+        transform: translate3d(var(--smoke-drift), var(--smoke-shift), 0);
+        will-change: transform;
+        z-index: 0;
+      }
+      .hero-art .hero-halo {
+        display: block; position: absolute; left: 10.5%; top: 12%;
+        width: 78%; aspect-ratio: 1; border-radius: 50%;
+        border: clamp(2px, .38vw, 5px) solid #ffe28c;
+        box-shadow: 0 0 10px #ffac26, 0 0 25px #d9921e, inset 0 0 10px #ffbf40;
+        z-index: 1;
+      }
+      .hero-art .hero-stripes {
+        display: block; position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(135deg, transparent 8%, #dca53b 8.2%, #ffe496 8.45%, transparent 8.7%, transparent 10%, #09233b 10.1%, transparent 13%, transparent 86%, #09233b 86.3%, transparent 90%, #e7ac43 90.1%, transparent 90.55%);
+        pointer-events: none;
+      }
+      .hero-art img {
+        position: absolute;
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1122 / 1402;
+        object-fit: contain;
+        clip-path: url("#hero-person-mask");
+        transform: translate3d(0, var(--hero-shift), 0);
+        z-index: 2;
+      }
+      .hero-art::after { z-index: 3; }
     }
     .hero-art::after {
       content: "";
@@ -589,6 +628,8 @@
         will-change: transform;
       }
       .hero-art img { object-position: center top; transform: none; }
+      @supports (clip-path: url("#hero-person-mask")) { .hero-art img { height: auto; } }
+      .hero-art .hero-smoke { background-image: url("/hero-blue-smoke-mobile.webp"); }
       .hero-feature .trust-row { margin-top: .85rem; }
     }
     @media (max-width: 480px) {
@@ -601,6 +642,8 @@
       .hero-art-track { padding-bottom: 0 !important; }
       .hero-art, .hero-art img { transform: none !important; height: auto; will-change: auto; }
       .hero-art img { height: 100%; }
+      .hero-art .hero-smoke { transform: none !important; will-change: auto; }
+      @supports (clip-path: url("#hero-person-mask")) { .hero-art img { height: auto; } }
     }
   </style>
 </head>
@@ -671,6 +714,8 @@
         </div>
       </div>
       <div class="hero-art-track"><div class="hero-art" aria-hidden="true">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="hero-person-mask" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.0008912656 0.0007132668)" d="M417 250 C405 213 409 176 426 156 C448 128 485 118 519 123 C570 126 591 155 605 191 L615 222 C630 217 632 231 636 250 C643 267 648 284 641 296 L629 301 C627 321 636 350 645 367 L666 397 L683 407 C743 416 811 428 839 455 C873 489 886 550 905 586 L941 654 Q948 669 928 682 L901 701 C905 745 922 784 913 832 C908 882 891 936 887 973 L877 995 L891 1006 L904 1011 L888 1018 L898 1031 L879 1037 L899 1049 L875 1054 L890 1067 L874 1074 C870 1115 867 1167 854 1194 C853 1232 869 1296 869 1402 L615 1402 C610 1338 582 1290 557 1237 C537 1295 510 1364 503 1402 L239 1402 C229 1340 237 1273 256 1218 C242 1201 230 1141 235 1095 L222 1083 L238 1074 L218 1064 L238 1056 L217 1046 L234 1039 L215 1028 L232 1022 L219 1012 L240 1005 C234 970 235 931 229 896 C216 848 230 791 239 762 L257 703 L231 685 Q224 680 233 665 C254 611 270 553 298 505 C312 473 341 466 385 451 C422 439 466 433 503 422 C504 403 493 391 482 374 L472 363 C461 364 459 352 452 337 L433 298 C428 286 425 270 417 250 Z M365 685 C365 714 355 748 345 781 C343 812 340 847 337 875 C331 905 322 947 317 986 L337 992 C349 946 369 910 362 883 C358 852 356 828 365 805 C375 776 366 727 365 685 Z M781 675 C783 717 791 750 790 781 C796 823 800 859 799 896 C797 925 793 954 781 980 L765 982 C777 952 789 925 787 901 C783 866 772 838 780 808 C773 782 776 731 781 675 Z"/></clipPath></defs></svg>
+        <div class="hero-smoke"></div><div class="hero-halo"></div><div class="hero-stripes"></div>
         <img src="/hero-portrait.webp"
              srcset="/hero-portrait-mobile.webp 600w, /hero-portrait.webp 1122w"
              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 43vw, 550px"
@@ -1023,6 +1068,7 @@
     });
   </script>
 
-  <script defer src="/hero-parallax-v2.js"></script>
+  <script defer src="/hero-parallax-v3.js"></script>
 </body>
 </html>
+
