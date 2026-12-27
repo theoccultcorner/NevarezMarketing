@@ -1,5 +1,20 @@
 {
   "rewrites": [
-    { "source": "/privacy-policy", "destination": "/privacy-policy.html" }
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/web-design-santa-maria",
+      "destination": "/web-design-santa-maria.html"
+    },
+    {
+      "source": "/local-seo-santa-maria",
+      "destination": "/local-seo-santa-maria.html"
+    },
+    {
+      "source": "/ai-receptionist-santa-maria",
+      "destination": "/ai-receptionist-santa-maria.html"
+    }
   ]
 }
