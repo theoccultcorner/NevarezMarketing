@@ -27,6 +27,10 @@
     {
       "source": "/email-automation-analytics-santa-maria",
       "destination": "/email-automation-analytics-santa-maria.html"
+    },
+    {
+      "source": "/auto-repair-shop-marketing-santa-maria",
+      "destination": "/auto-repair-shop-marketing-santa-maria.html"
     }
   ]
 }

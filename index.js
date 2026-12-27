@@ -7,7 +7,7 @@ dotenv.config(); // add this line
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
-app.get(['/web-design-santa-maria', '/local-seo-santa-maria', '/ai-receptionist-santa-maria', '/social-media-marketing-santa-maria', '/paid-advertising-santa-maria', '/email-automation-analytics-santa-maria', '/privacy-policy'], (req, res) => {
+app.get(['/web-design-santa-maria', '/local-seo-santa-maria', '/ai-receptionist-santa-maria', '/social-media-marketing-santa-maria', '/paid-advertising-santa-maria', '/email-automation-analytics-santa-maria', '/auto-repair-shop-marketing-santa-maria', '/privacy-policy'], (req, res) => {
   res.sendFile(__dirname + '/public' + req.path + '.html');
 });
 
