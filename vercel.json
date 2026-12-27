@@ -15,6 +15,14 @@
     {
       "source": "/ai-receptionist-santa-maria",
       "destination": "/ai-receptionist-santa-maria.html"
+    },
+    {
+      "source": "/social-media-marketing-santa-maria",
+      "destination": "/social-media-marketing-santa-maria.html"
+    },
+    {
+      "source": "/paid-advertising-santa-maria",
+      "destination": "/paid-advertising-santa-maria.html"
     }
   ]
 }
