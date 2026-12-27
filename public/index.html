@@ -199,6 +199,72 @@
       object-fit: cover;
     }
 
+    /* Mobile service menu */
+    #mobile-nav { background: #0b1420; color: #f6fafc; z-index: 1200; padding-bottom: 32px; }
+    .sidenav-overlay { z-index: 1199; }
+    #mobile-nav li { line-height: 1.35; }
+    #mobile-nav li > a { color: #edf5fa; font-size: 15px; height: auto; min-height: 46px; line-height: 1.35; padding: 12px 24px; display: flex; align-items: center; }
+    #mobile-nav li > a:hover, #mobile-nav li > a:focus-visible { background: #183047; color: #f6d77d; }
+    #mobile-nav .drawer-brand > a { gap: 12px; font-weight: 800; padding: 22px 20px; font-size: 17px; color: #f3d889; border-bottom: 1px solid #253c4c; }
+    #mobile-nav .drawer-brand img { width: 34px; height: 40px; object-fit: contain; }
+    #mobile-nav .drawer-label { padding: 18px 24px 6px; color: #6ce9ff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    #mobile-nav li > a.drawer-book { color: #09121b; background: #f1ca61; border-radius: 99px; margin: 10px 20px; justify-content: center; font-weight: 800; }
+    #email-automation-analytics { scroll-margin-top: 18px; }
+    /* Original service artwork is clipped to its foreground, leaving smoke free to move behind it. */
+    .service-card .service-art {
+      position: relative;
+      isolation: isolate;
+      height: 230px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #0b4166, #030a15 85%);
+      --service-smoke-y: 0px;
+      --service-smoke-x: 0px;
+    }
+    .service-card .service-smoke-layer { display: none; }
+    @supports (clip-path: url("#service-email-mask")) {
+      .service-card .service-smoke-layer {
+        display: block;
+        position: absolute;
+        inset: -70% -14%;
+        background: url("/hero-blue-smoke.webp") center / cover no-repeat;
+        transform: translate3d(var(--service-smoke-x), var(--service-smoke-y), 0);
+        opacity: .92;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .service-card .service-art--social .service-smoke-layer { background-position: 24% 55%; }
+      .service-card .service-art--ads .service-smoke-layer { background-position: 80% 35%; }
+      .service-card .service-art img {
+        position: absolute;
+        display: block;
+        left: 50%;
+        top: 50%;
+        width: min(100%, 345px);
+        height: auto;
+        aspect-ratio: 3 / 2;
+        object-fit: contain;
+        transform: translate(-50%, -50%) scale(1.05);
+        z-index: 1;
+      }
+      .service-card .service-art--email img { clip-path: url("#service-email-mask"); }
+      .service-card .service-art--social img { clip-path: url("#service-social-mask"); }
+      .service-card .service-art--ads img { clip-path: url("#service-ads-mask"); }
+      .service-card .service-art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        box-shadow: inset 0 0 24px rgba(1, 6, 13, .25);
+      }
+    }
+    @media (max-width: 767px) {
+      .service-card .service-smoke-layer { background-image: url("/hero-blue-smoke-mobile.webp"); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .service-card .service-smoke-layer { transform: none !important; will-change: auto; }
+    }
+
     .service-card .card-title {
       font-weight: 600;
       margin-bottom: 0.8rem;
@@ -681,17 +747,19 @@
 
 
   <!-- Mobile Nav -->
-  <ul class="sidenav" id="mobile-nav">
-    <div class="center-logo">
-        <img src="logo.PNG" alt="Nevarez Marketing Logo" class="responsive-img" />
-      </div>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li>
-      <a href="https://nevarez-marketing.square.site/s/appointments">
-        Book a Call
-      </a>
-    </li>
+  <ul class="sidenav" id="mobile-nav" aria-label="Mobile navigation">
+    <li class="drawer-brand"><a href="#top" class="sidenav-close"><img src="/logo.PNG" alt="Nevarez Marketing Logo"/><span>Nevarez Marketing</span></a></li>
+    <li class="drawer-label">Services</li>
+    <li><a class="sidenav-close" href="#services">All services</a></li>
+    <li><a class="sidenav-close" href="/web-design-santa-maria">Web Design &amp; Development</a></li>
+    <li><a class="sidenav-close" href="/local-seo-santa-maria">Local SEO</a></li>
+    <li><a class="sidenav-close" href="/ai-receptionist-santa-maria">AI Receptionist Solutions</a></li>
+    <li><a class="sidenav-close" href="#email-automation-analytics">Email Automation &amp; Analytics</a></li>
+    <li><a class="sidenav-close" href="/social-media-marketing-santa-maria">Social Media Management</a></li>
+    <li><a class="sidenav-close" href="/paid-advertising-santa-maria">Ad Management</a></li>
+    <li class="drawer-label">More</li>
+    <li><a class="sidenav-close" href="#pricing">Pricing</a></li>
+    <li><a class="sidenav-close drawer-book" href="https://nevarez-marketing.square.site/s/appointments">Book a Call</a></li>
   </ul>
 
   <!-- RESPONSIVE HERO: text stays readable and indexable; artwork is independent -->
@@ -762,12 +830,17 @@
         </div></article></div>
       </div>
       <div class="row">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+        <clipPath id="service-email-mask" clipPathUnits="objectBoundingBox"><path transform="scale(0.0006510417 0.0009765625)" clip-rule="evenodd" d="M378 373L378 355Q378 341 391 341H408Q422 341 422 355V374L450 386L463 373Q474 362 485 373L495 383Q505 393 494 405L480 419L492 445H513V488H492L480 516L493 529Q504 541 493 552L484 562Q473 573 461 563L448 550L423 561V580Q423 593 410 593H392Q379 593 379 580V561L352 550L337 564Q326 575 315 564L305 553Q294 542 305 531L319 517L308 490H288Q274 490 274 477V459Q274 445 289 445H308L319 418L305 405Q294 395 306 383L316 373Q326 362 338 373L352 385Z M347 468a53 53 0 1 0 106 0a53 53 0 1 0 -106 0Z"/><path transform="scale(0.0006510417 0.0009765625)"  d="M499 433 L739 226 Q756 211 775 226 L1012 433 V748 Q1012 765 996 766 H514 Q499 766 499 750Z M545 294 Q545 275 564 275 H948 Q967 275 967 294 V468 L778 604 Q755 627 733 604 L545 468Z"/><path transform="scale(0.0006510417 0.0009765625)"  d="M395 741a118 118 0 1 0 236 0a118 118 0 1 0 -236 0Z M1042 385a146 146 0 1 0 292 0a146 146 0 1 0 -292 0Z M1173 563a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1173 603a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1173 643a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1173 683a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1156 697a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1115 697a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1075 697a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1035 697a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/></clipPath>
+        <clipPath id="service-social-mask" clipPathUnits="objectBoundingBox"><path transform="scale(0.0006510417 0.0009765625)"  d="M480 290 Q480 234 539 234 H999 Q1059 234 1059 293 V539 Q1059 598 999 598 H659 L591 652 Q579 661 579 649 V598 H539 Q480 598 480 539Z"/><path transform="scale(0.0006510417 0.0009765625)"  d="M294 469a103 103 0 1 0 206 0a103 103 0 1 0 -206 0Z M1034 560a111 111 0 1 0 222 0a111 111 0 1 0 -222 0Z M630 723a92 92 0 1 0 184 0a92 92 0 1 0 -184 0Z M850 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M890 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M929 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M969 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1008 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1048 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1088 725a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1128 702a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/></clipPath>
+        <clipPath id="service-ads-mask" clipPathUnits="objectBoundingBox"><path transform="scale(0.0006510417 0.0009765625)"  d="M520 303 Q520 279 545 279 H967 Q992 279 992 303 V640 Q992 665 968 665 H544 Q520 665 520 640Z"/><path transform="scale(0.0006510417 0.0009765625)"  d="M478 417 Q466 411 472 400 Q484 389 496 403 L542 637 Q548 654 532 657 Q524 662 514 652 L500 624 L405 601 L418 695 Q419 716 397 718 Q384 717 376 701 L345 608 Q286 601 286 553 Q286 507 335 499 L382 489Z M520 482 Q561 492 560 528 Q560 556 535 571Z"/><path transform="scale(0.0006510417 0.0009765625)"  d="M1168 260 A125 127 0 1 0 1292 390 H1168Z M1185 239 A131 133 0 0 1 1316 372 H1185Z M1158 553a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1158 594a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1158 634a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1158 674a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1154 714a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1128 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1089 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1049 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M1009 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M970 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M930 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M891 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z M852 724a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z"/></clipPath>
+      </defs></svg>
         <!-- Email Automation -->
-        <div class="col s12 m4 service-card">
+        <div class="col s12 m4 service-card" id="email-automation-analytics">
           <div class="card">
-            <div class="card-image">
-              <!-- replace with your email automation illustration -->
-              <img src="me8.png" alt="Email Automation" />
+            <div class="card-image service-art service-art--email">
+              <div class="service-smoke-layer" aria-hidden="true"></div>
+              <img src="me8.png" alt="Email Automation" width="1536" height="1024" loading="lazy" decoding="async" />
             </div>
             <div class="card-content center">
               <div class="card-icon">
@@ -785,9 +858,9 @@
         <!-- Social Media Management -->
         <div class="col s12 m4 service-card">
           <div class="card">
-            <div class="card-image">
-              <!-- replace with your social media illustration -->
-              <img src="me1.png" alt="Social Media Management" />
+            <div class="card-image service-art service-art--social">
+              <div class="service-smoke-layer" aria-hidden="true"></div>
+              <img src="me1.png" alt="Social Media Management" width="1536" height="1024" loading="lazy" decoding="async" />
             </div>
             <div class="card-content center">
               <div class="card-icon">
@@ -806,9 +879,9 @@
         <!-- Ad Management -->
         <div class="col s12 m4 service-card">
           <div class="card">
-            <div class="card-image">
-              <!-- replace with your ad management illustration -->
-              <img src="me3.png" alt="Ad Management" />
+            <div class="card-image service-art service-art--ads">
+              <div class="service-smoke-layer" aria-hidden="true"></div>
+              <img src="me3.png" alt="Ad Management" width="1536" height="1024" loading="lazy" decoding="async" />
             </div>
             <div class="card-content center">
               <div class="card-icon">
@@ -1070,7 +1143,7 @@
   </script>
 
   <script defer src="/hero-parallax-v4.js"></script>
+  <script defer src="/service-smoke-parallax.js"></script>
   <script defer src="/cierra-chat.js"></script>
 </body>
 </html>
-
