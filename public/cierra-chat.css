@@ -13,9 +13,9 @@
 #cierra-chat-panel button { font-family:inherit; cursor:pointer; }
 .cierra-chat-close { border:0;background:transparent;color:#d5eaf7;font-size:28px;line-height:1;padding:8px;min-width:44px; }
 #cierra-chat-log { flex:1; overflow-y:auto; overscroll-behavior:contain; padding:16px; display:flex; flex-direction:column; gap:12px; min-height:0; }
-.cierra-chat-message { max-width:92%; align-self:flex-start; background:#193044; border:1px solid #28465a; color:#f3f8fc; border-radius:14px 14px 14px 4px; padding:12px 14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cierra-chat-message { flex-shrink:0; max-width:92%; align-self:flex-start; background:#193044; border:1px solid #28465a; color:#f3f8fc; border-radius:14px 14px 14px 4px; padding:12px 14px; white-space:pre-wrap; overflow-wrap:anywhere; }
 .cierra-chat-message.is-user { align-self:flex-end; background:#efd17a; color:#07121a; border-color:#efd17a; border-radius:14px 14px 4px 14px; }
-.cierra-chat-actions { display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 12px; }
+.cierra-chat-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 16px 12px;max-height:180px;overflow-y:auto;flex-shrink:0; }
 .cierra-chat-actions button { border:1px solid #4a8ab1;background:#102337;color:#aeeaff;padding:8px 12px;border-radius:14px; min-height:42px; }
 #cierra-chat-form { display:flex; gap:8px; padding:12px 14px; border-top:1px solid #254254; align-items:center; min-height:64px; }
 #cierra-chat-panel input { height:44px; margin:0; padding:0 12px; border:1px solid #426174; border-radius:12px; background:#112536; color:#f4f8fb; font:inherit; min-width:0; flex:1; box-shadow:none; }
@@ -26,4 +26,4 @@
 .cierra-chat-note { padding:0 14px 12px;font-size:11px;color:#aac3d3;line-height:1.35; }
 .cierra-chat-note a { color:#9deeff; text-decoration:underline; }
 #cierra-chat-fallback { display:block;color:#0b1420;background:#f0cc67;border-radius:10px;text-decoration:none;font-weight:750;text-align:center;padding:12px;margin:0 16px 12px; }
-@media(max-width:480px){#cierra-chat-panel { right:8px;width:calc(100vw - 16px);height:min(570px,calc(100dvh - 94px)); }#cierra-chat-launcher{right:12px;}}
+@media(max-width:480px){#cierra-chat-panel { left:8px;right:8px;width:auto;height:min(570px,calc(100dvh - 94px)); }#cierra-chat-launcher{right:12px;}}

@@ -27,6 +27,7 @@
       if(typeof option.label!=="string"||typeof option.value!=="string")return;
       const b=document.createElement("button");b.type="button";b.textContent=option.label.slice(0,80);b.addEventListener("click",()=>turn(option.value,option.label));actions.append(b);
     });
+    requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight;});
   }
   async function start() {
     if(started)return;started=true;busy=true;status.textContent="Connecting…";controls();
