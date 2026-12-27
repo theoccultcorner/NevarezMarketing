@@ -458,7 +458,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-      grid-template-areas: "copy artwork" "cierra artwork";
+      grid-template-areas: "copy artwork";
       align-items: center;
       gap: clamp(18px, 2.5vw, 38px);
     }
@@ -542,9 +542,9 @@
       color: #ced8e1;
       font-size: .88rem;
     }
-    .hero-feature .trust-row .material-icons { color: #6ce9ff; vertical-align: middle; }
+    .hero-feature .trust-row .hero-trust-icon { color: #6ce9ff; font-weight: 800; vertical-align: middle; }
+    .hero-art-track { grid-area: artwork; min-width: 0; width: 100%; align-self: center; }
     .hero-art {
-      grid-area: artwork;
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 5;
@@ -575,46 +575,21 @@
       box-shadow: inset 0 0 52px rgba(1, 4, 8, .22);
       border-radius: inherit;
     }
-    .hero-cierra {
-      grid-area: cierra;
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      min-width: 0;
-      padding: 1.05rem 1.15rem;
-      background: rgba(7, 26, 40, .88);
-      border: 1px solid #1c4453;
-      border-left: 3px solid #46d8f1;
-      border-radius: 14px;
-    }
-    .cierra-emblem {
-      display: grid;
-      place-items: center;
-      flex: 0 0 64px;
-      height: 64px;
-      border: 1px solid #2a9cb4;
-      border-radius: 50%;
-      color: #6ce9ff;
-      background: #092333;
-      box-shadow: 0 0 20px rgba(31, 197, 230, .22);
-    }
-    .cierra-emblem .material-icons { font-size: 34px; }
-    .cierra-kicker { margin: 0 0 .25rem; font-size: 1.4rem; font-weight: 700; color: #fff; }
-    .cierra-kicker strong { color: #69e5fa; }
-    .cierra-summary { margin: 0 0 .4rem; color: #d2dce4; line-height: 1.5; font-size: .95rem; }
-    .hero-cierra a { color: #8de9fa; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     @media (max-width: 767px) {
       .hero-feature { padding: 28px 16px 34px; }
-      .hero-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "artwork" "cierra"; gap: 20px; }
+      .hero-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "artwork"; gap: 20px; }
       .hero-display { font-size: clamp(2.55rem, 8.8vw, 4.1rem); }
       .hero-brandmark { margin-bottom: .8rem; }
       .hero-feature h1 { margin-bottom: .65rem; }
       .hero-art { aspect-ratio: 1 / 1; max-height: 475px; border-radius: 16px; }
-      .hero-art img { object-position: center 0%; }
+      /* Reserve room so the entire portrait can drift independently without clipping the face or overlapping content. */
+      .hero-art-track { padding-bottom: 64px; }
+      .hero-art {
+        transform: translate3d(0, var(--hero-shift, 0px), 0);
+        will-change: transform;
+      }
+      .hero-art img { object-position: center top; transform: none; }
       .hero-feature .trust-row { margin-top: .85rem; }
-      .hero-cierra { padding: .9rem; gap: .7rem; align-items: flex-start; }
-      .cierra-emblem { flex-basis: 48px; height: 48px; }
-      .cierra-emblem .material-icons { font-size: 28px; }
     }
     @media (max-width: 480px) {
       .section-title { font-size: clamp(1.35rem, 5.8vw, 1.8rem); letter-spacing: .025em; overflow-wrap: anywhere; }
@@ -623,7 +598,9 @@
       .hero-actions > a { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-art img { transform: none !important; }
+      .hero-art-track { padding-bottom: 0 !important; }
+      .hero-art, .hero-art img { transform: none !important; height: auto; will-change: auto; }
+      .hero-art img { height: 100%; }
     }
   </style>
 </head>
@@ -689,24 +666,16 @@
           <a href="#services" class="hero-outline">Explore services <span aria-hidden="true">&darr;</span></a>
         </div>
         <div class="trust-row">
-          <span><i class="material-icons tiny" aria-hidden="true">check_circle</i> Santa Maria &amp; Central Coast</span>
-          <span><i class="material-icons tiny" aria-hidden="true">timeline</i> Focused on growth &amp; ROI</span>
+          <span><span class="hero-trust-icon" aria-hidden="true">&#10003;</span> Santa Maria &amp; Central Coast</span>
+          <span><span class="hero-trust-icon" aria-hidden="true">&#8599;</span> Focused on growth &amp; ROI</span>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art-track"><div class="hero-art" aria-hidden="true">
         <img src="/hero-portrait.webp"
              srcset="/hero-portrait-mobile.webp 600w, /hero-portrait.webp 1122w"
              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 43vw, 550px"
              width="1122" height="1402" alt="" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero-cierra">
-        <div class="cierra-emblem" aria-hidden="true"><i class="material-icons">headset_mic</i></div>
-        <div>
-          <p class="cierra-kicker">Meet <strong>Cierra</strong></p>
-          <p class="cierra-summary">Explore AI-assisted call answering, appointment booking and lead capture.</p>
-          <a href="/ai-receptionist-santa-maria">Explore the AI receptionist demo <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
+      </div></div>
     </div>
   </section>
 
@@ -1054,6 +1023,6 @@
     });
   </script>
 
-  <script defer src="/hero-parallax.js"></script>
+  <script defer src="/hero-parallax-v2.js"></script>
 </body>
 </html>
