@@ -18,29 +18,16 @@
   {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.nevarezmarketing.com/#organization","name":"Nevarez Marketing","url":"https://www.nevarezmarketing.com/","logo":"https://www.nevarezmarketing.com/logo.PNG","telephone":"+18058916265","areaServed":{"@type":"City","name":"Santa Maria","containedInPlace":{"@type":"State","name":"California"}},"sameAs":["https://www.facebook.com/profile.php?id=100086934272738","https://www.youtube.com/@nevarezmarketing","https://www.instagram.com/nevarezmarketing","https://www.tiktok.com/@nevarezmarketing"]},{"@type":"WebSite","@id":"https://www.nevarezmarketing.com/#website","name":"Nevarez Marketing","url":"https://www.nevarezmarketing.com/","publisher":{"@id":"https://www.nevarezmarketing.com/#organization"}}]}
   </script>
 
-  <link rel="icon" href="/logo.PNG" type="image/png" />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- Materialize CSS -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
-  />
-  <!-- Google Icons -->
-  <link
-    href="https://fonts.googleapis.com/icon?family=Material+Icons"
-    rel="stylesheet"
-  />
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
-    rel="stylesheet"
-  />
-
-
+  <link rel="icon" href="/logo-brand-96.webp" type="image/webp" />
+  <link rel="preload" href="/hero-blue-smoke-mobile-optimized.webp" as="image" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" href="/hero-blue-smoke.webp" as="image" media="(min-width: 768px)" fetchpriority="high">
+  <link rel="preload" href="/vendor/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/vendor/materialize.min.css">
   <style>
+    @font-face {font-family:Roboto;font-style:normal;font-weight:300 700;font-display:swap;src:url('/vendor/roboto-latin.woff2') format('woff2');}
+    .material-icons { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; line-height:1; }
+    .material-icons svg { width:1em; height:1em; fill:currentColor; pointer-events:none; flex:none; }
+
     :root {
       --gold: #d4af37;
       --dark: #000000;
@@ -261,7 +248,7 @@
       }
     }
     @media (max-width: 767px) {
-      .service-card .service-smoke-layer { background-image: url("/hero-blue-smoke-mobile.webp"); }
+      .service-card .service-smoke-layer { background-image: url("/hero-blue-smoke-mobile-optimized.webp"); }
     }
     @media (prefers-reduced-motion: reduce) {
       .service-card .service-smoke-layer { transform: none !important; will-change: auto; }
@@ -698,7 +685,7 @@
       }
       .hero-art img { object-position: center top; transform: none; }
       @supports (clip-path: url("#hero-person-mask")) { .hero-art img { height: auto; } }
-      .hero-art .hero-smoke { background-image: url("/hero-blue-smoke-mobile.webp"); }
+      .hero-art .hero-smoke { background-image: url("/hero-blue-smoke-mobile-optimized.webp"); }
       .hero-feature .trust-row { margin-top: .85rem; }
     }
     @media (max-width: 480px) {
@@ -730,8 +717,8 @@
     </a>
 
     <!-- MOBILE MENU ICON -->
-    <a href="#" data-target="mobile-nav" class="sidenav-trigger show-on-small">
-      <i class="material-icons">menu</i>
+    <a href="#" data-target="mobile-nav" class="sidenav-trigger show-on-small" aria-label="Open navigation">
+      <i class="material-icons" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></i>
     </a>
 
     <ul class="right hide-on-med-and-down">
@@ -791,7 +778,7 @@
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="hero-person-mask" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.0008912656 0.0007132668)" d="M417 250 C405 213 409 176 426 156 C448 128 485 118 519 123 C570 126 591 155 605 191 L615 222 C630 217 632 231 636 250 C643 267 648 284 641 296 L629 301 C627 321 636 350 645 367 L666 397 L683 407 C743 416 811 428 839 455 C873 489 886 550 905 586 L941 654 Q948 669 928 682 L901 701 C905 745 922 784 913 832 C908 882 891 936 887 973 L877 995 L891 1006 L904 1011 L888 1018 L898 1031 L879 1037 L899 1049 L875 1054 L890 1067 L874 1074 C870 1115 867 1167 854 1194 C853 1232 869 1296 869 1402 L615 1402 C610 1338 582 1290 557 1237 C537 1295 510 1364 503 1402 L239 1402 C229 1340 237 1273 256 1218 C242 1201 230 1141 235 1095 L222 1083 L238 1074 L218 1064 L238 1056 L217 1046 L234 1039 L215 1028 L232 1022 L219 1012 L240 1005 C234 970 235 931 229 896 C216 848 230 791 239 762 L257 703 L231 685 Q224 680 233 665 C254 611 270 553 298 505 C312 473 341 466 385 451 C422 439 466 433 503 422 C504 403 493 391 482 374 L472 363 C461 364 459 352 452 337 L433 298 C428 286 425 270 417 250 Z M365 685 C365 714 355 748 345 781 C343 812 340 847 337 875 C331 905 322 947 317 986 L337 992 C349 946 369 910 362 883 C358 852 356 828 365 805 C375 776 366 727 365 685 Z M781 675 C783 717 791 750 790 781 C796 823 800 859 799 896 C797 925 793 954 781 980 L765 982 C777 952 789 925 787 901 C783 866 772 838 780 808 C773 782 776 731 781 675 Z"/></clipPath></defs></svg>
         <div class="hero-smoke"></div><div class="hero-halo"></div><div class="hero-stripes"></div>
         <img src="/hero-portrait.webp"
-             srcset="/hero-portrait-mobile.webp 600w, /hero-portrait-768.webp 768w, /hero-portrait.webp 1122w"
+             srcset="/hero-portrait-600-optimized.webp 600w, /hero-portrait-768-optimized.webp 768w, /hero-portrait.webp 1122w"
              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 43vw, 550px"
              width="1122" height="1402" alt="" fetchpriority="high" decoding="async">
       </div></div>
@@ -849,7 +836,7 @@
             </div>
             <div class="card-content center">
               <div class="card-icon">
-                <i class="material-icons">email</i>
+                <i class="material-icons" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 4h20v16H2zm2 2v.4l8 5 8-5V6zm16 12V8.8l-8 5-8-5V18z"/></svg></i>
               </div>
               <h3 class="card-title">Email Automation &amp; Analytics</h3>
               <p>
@@ -870,7 +857,7 @@
             </div>
             <div class="card-content center">
               <div class="card-icon">
-                <i class="material-icons">group</i>
+                <i class="material-icons" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20v-2c0-3 4-5 7-5s7 2 7 5v2zm15 0v-2c0-1.4-.5-2.6-1.5-3.6C19 14 22 16 22 18v2z"/></svg></i>
               </div>
               <h3 class="card-title">Social Media Management</h3>
               <p>
@@ -891,7 +878,7 @@
             </div>
             <div class="card-content center">
               <div class="card-icon">
-                <i class="material-icons">show_chart</i>
+                <i class="material-icons" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 18l6-6 4 4 7-9 1.5 1.3-8.3 10.7-4.2-4.2-4.6 4.6z"/></svg></i>
               </div>
               <h3 class="card-title">Ad Management</h3>
               <p>
@@ -946,7 +933,7 @@
             <div class="card-content">
               <span class="card-title activator pricing-title">
                 Startup
-                <i class="material-icons right">more_vert</i>
+                <i class="material-icons right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></i>
               </span>
               <div class="pricing-price">$750</div>
               <div class="pricing-frequency">per month</div>
@@ -966,7 +953,7 @@
             <div class="card-reveal">
               <span class="card-title">
                 Startup Details
-                <i class="material-icons right">close</i>
+                <i class="material-icons right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 6.4L6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12z"/></svg></i>
               </span>
               <p>
                 Ideal for small businesses getting serious about social media. Our management fee covers
@@ -988,7 +975,7 @@
               <div class="pricing-badge">Most Popular</div>
               <span class="card-title activator pricing-title">
                 Growth
-                <i class="material-icons right">more_vert</i>
+                <i class="material-icons right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></i>
               </span>
               <div class="pricing-price">$1350</div>
               <div class="pricing-frequency">per month</div>
@@ -1008,7 +995,7 @@
             <div class="card-reveal">
               <span class="card-title">
                 Growth Details
-                <i class="material-icons right">close</i>
+                <i class="material-icons right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 6.4L6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12z"/></svg></i>
               </span>
               <p>
                 For brands ready to show up on video and grow faster. You get vertical video content,
@@ -1028,7 +1015,7 @@
             <div class="card-content">
               <span class="card-title activator pricing-title">
                 Scale
-                <i class="material-icons right">more_vert</i>
+                <i class="material-icons right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></i>
               </span>
               <div class="pricing-price">$1550</div>
               <div class="pricing-frequency">per month</div>
@@ -1048,7 +1035,7 @@
             <div class="card-reveal">
               <span class="card-title">
                 Scale Details
-                <i class="material-icons right">close</i>
+                <i class="material-icons right" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 6.4L6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12z"/></svg></i>
               </span>
               <p>
                 Built for businesses that want to dominate their niche with high-volume content and more
@@ -1134,12 +1121,12 @@
     class="call-floating-btn waves-effect waves-light"
     aria-label="Call Nevarez Marketing at 805-891-6265"
   >
-    <i class="material-icons">phone</i>
+    <i class="material-icons" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.57 3.6a1 1 0 0 1-.25 1z"/></svg></i>
     <span class="call-floating-text">805-891-6265</span>
   </a>
 
   <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script defer src="/vendor/materialize.min.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       var sidenav = document.querySelectorAll(".sidenav");
