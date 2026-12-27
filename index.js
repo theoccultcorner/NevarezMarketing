@@ -7,6 +7,9 @@ dotenv.config(); // add this line
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
+app.get(['/web-design-santa-maria', '/local-seo-santa-maria', '/ai-receptionist-santa-maria', '/privacy-policy'], (req, res) => {
+  res.sendFile(__dirname + '/public' + req.path + '.html');
+});
 
 app.get('/', (req, res) => {
   res.sendFile(__dirname + '/index.html');
