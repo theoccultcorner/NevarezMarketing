@@ -19,6 +19,7 @@
   </script>
 
   <link rel="icon" href="/logo.PNG" type="image/png" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -37,11 +38,7 @@
     href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
     rel="stylesheet"
   />
-  <!-- Font Awesome -->
-  <link
-    rel="stylesheet"
-    href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"
-  />
+
 
   <style>
     :root {
@@ -176,9 +173,12 @@
     }
 
     .section-title span {
-      color: var(--gold);
+      color: #927014;
     }
 
+    .skip-main { position:absolute; left:-9999px; }
+    .skip-main:focus { position:fixed; left:12px; top:12px; z-index:1400; padding:12px; color:#09121b; background:#fff; text-decoration:underline; }
+    #services .card-content p a, .social-explainer p a { color:#725509; text-decoration:underline; text-underline-offset:3px; }
     /* What We Offer Cards */
     .services-section {
       padding: 60px 0 40px;
@@ -337,7 +337,7 @@
 
     .pricing-frequency {
       font-size: 0.9rem;
-      color: #777;
+      color: #555;
       margin-bottom: 1.2rem;
     }
 
@@ -404,8 +404,8 @@
       padding-top: 40px;
     }
 
-    .page-footer h5 {
-      font-weight: 600;
+    .page-footer .footer-heading {
+      font-weight: 600; font-size: 1.64rem; line-height: 1.1; margin: 1.093rem 0 .656rem;
     }
 
     .page-footer p {
@@ -413,7 +413,7 @@
     }
 
     .social-links a {
-      margin-right: 12px;
+      display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; margin-right: 6px;
       font-size: 1.3rem;
       color: #ffffff;
       transition: transform 0.2s ease, color 0.2s ease;
@@ -438,7 +438,7 @@
     }
 
     .footer-bottom a {
-      color: #bbb;
+      color: #ddd; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 8px 3px;
     }
 
     /* 🔔 Floating Call Button */
@@ -512,7 +512,7 @@
     .local-service-links .col { margin-bottom: 1rem; }
     .local-service-links h3.card-title { font-size: 1.3rem; line-height: 1.35; color: #222; font-weight: 600; margin-top: 0; }
     .local-service-links a { display: inline-block; margin-top: .8rem; font-weight: 600; color: #755700; text-decoration: underline; }
-    .footer-service-links a { color: #fff; text-decoration: underline; margin-right: 1rem; }
+    .footer-service-links a { color: #fff; text-decoration: underline; margin-right: 1rem; display: inline-block; padding: 7px 0; }
 
     /* Brand hero: gold typography, blue portrait artwork, responsive layout. */
     .hero-feature {
@@ -719,6 +719,7 @@
 </head>
 
 <body>
+  <a class="skip-main" href="#main-content">Skip to main content</a>
   <!-- NAVBAR -->
 <nav>
   <div class="nav-wrapper container">
@@ -765,12 +766,13 @@
     <li><a class="sidenav-close drawer-book" href="https://nevarez-marketing.square.site/s/appointments">Book a Call</a></li>
   </ul>
 
+  <main id="main-content">
   <!-- RESPONSIVE HERO: text stays readable and indexable; artwork is independent -->
   <section class="hero hero-feature" id="top" aria-labelledby="hero-heading">
     <div class="hero-layout">
       <div class="hero-copy">
         <div class="hero-brandmark">
-          <img src="/logo-brand-150.webp" alt="" width="56" height="64">
+          <img src="/logo-brand-96.webp" srcset="/logo-brand-96.webp 84w, /logo-brand-150.webp 132w" sizes="56px" alt="" width="56" height="64">
           <span>NEVAREZ <strong>Marketing</strong></span>
         </div>
         <h1 id="hero-heading">Digital Marketing Agency in Santa Maria, CA</h1>
@@ -789,7 +791,7 @@
         <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><clipPath id="hero-person-mask" clipPathUnits="objectBoundingBox"><path clip-rule="evenodd" transform="scale(0.0008912656 0.0007132668)" d="M417 250 C405 213 409 176 426 156 C448 128 485 118 519 123 C570 126 591 155 605 191 L615 222 C630 217 632 231 636 250 C643 267 648 284 641 296 L629 301 C627 321 636 350 645 367 L666 397 L683 407 C743 416 811 428 839 455 C873 489 886 550 905 586 L941 654 Q948 669 928 682 L901 701 C905 745 922 784 913 832 C908 882 891 936 887 973 L877 995 L891 1006 L904 1011 L888 1018 L898 1031 L879 1037 L899 1049 L875 1054 L890 1067 L874 1074 C870 1115 867 1167 854 1194 C853 1232 869 1296 869 1402 L615 1402 C610 1338 582 1290 557 1237 C537 1295 510 1364 503 1402 L239 1402 C229 1340 237 1273 256 1218 C242 1201 230 1141 235 1095 L222 1083 L238 1074 L218 1064 L238 1056 L217 1046 L234 1039 L215 1028 L232 1022 L219 1012 L240 1005 C234 970 235 931 229 896 C216 848 230 791 239 762 L257 703 L231 685 Q224 680 233 665 C254 611 270 553 298 505 C312 473 341 466 385 451 C422 439 466 433 503 422 C504 403 493 391 482 374 L472 363 C461 364 459 352 452 337 L433 298 C428 286 425 270 417 250 Z M365 685 C365 714 355 748 345 781 C343 812 340 847 337 875 C331 905 322 947 317 986 L337 992 C349 946 369 910 362 883 C358 852 356 828 365 805 C375 776 366 727 365 685 Z M781 675 C783 717 791 750 790 781 C796 823 800 859 799 896 C797 925 793 954 781 980 L765 982 C777 952 789 925 787 901 C783 866 772 838 780 808 C773 782 776 731 781 675 Z"/></clipPath></defs></svg>
         <div class="hero-smoke"></div><div class="hero-halo"></div><div class="hero-stripes"></div>
         <img src="/hero-portrait.webp"
-             srcset="/hero-portrait-mobile.webp 600w, /hero-portrait.webp 1122w"
+             srcset="/hero-portrait-mobile.webp 600w, /hero-portrait-768.webp 768w, /hero-portrait.webp 1122w"
              sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1320px) 43vw, 550px"
              width="1122" height="1402" alt="" fetchpriority="high" decoding="async">
       </div></div>
@@ -1079,12 +1081,14 @@
     </div>
   </section>
 
+  </main>
+
   <!-- FOOTER -->
   <footer class="page-footer">
     <div class="container">
       <div class="row">
         <div class="col s12 m6">
-          <h5>Nevarez Marketing &middot; Santa Maria, California</h5>
+          <h2 class="footer-heading">Nevarez Marketing &middot; Santa Maria, California</h2>
           <p>
             We make your business, our business. A.I.-powered marketing,
             content, and automation tailored to your brand.
@@ -1101,17 +1105,11 @@
           </p>
         </div>
         <div class="col s12 m6">
-          <h5>Follow Us</h5>
+          <h2 class="footer-heading">Follow Us</h2>
           <div class="social-links">
-            <a href="https://www.facebook.com/profile.php?id=100086934272738"
-              ><i class="fa fa-facebook"></i
-            ></a>
-            <a href="https://www.youtube.com/@nevarezmarketing"
-              ><i class="fa fa-youtube"></i
-            ></a>
-            <a href="https://www.instagram.com/nevarezmarketing"
-              ><i class="fa fa-instagram"></i
-            ></a>
+            <a href="https://www.facebook.com/profile.php?id=100086934272738" aria-label="Nevarez Marketing on Facebook"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14 22v-9h3l.5-3H14V8c0-1 .3-2 2-2h2V3.3c-.6-.2-1.6-.3-2.5-.3C12.9 3 11 4.6 11 7.8V10H8v3h3v9z"/></svg></a>
+            <a href="https://www.youtube.com/@nevarezmarketing" aria-label="Nevarez Marketing on YouTube"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.5 7.2a2.7 2.7 0 0 0-1.9-1.9C17.9 5 12 5 12 5s-5.9 0-7.6.3a2.7 2.7 0 0 0-1.9 1.9A28 28 0 0 0 2.2 12a28 28 0 0 0 .3 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.3 7.6.3 7.6.3s5.9 0 7.6-.3a2.7 2.7 0 0 0 1.9-1.9c.3-1.5.3-4.8.3-4.8s0-3.3-.3-4.8Z"/><path fill="#050505" d="m10 9 5 3-5 3z"/></svg></a>
+            <a href="https://www.instagram.com/nevarezmarketing" aria-label="Nevarez Marketing on Instagram"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.8" r="1.2" fill="currentColor"/></svg></a>
             <a
               href="https://www.tiktok.com/@nevarezmarketing"
               class="tiktok-link"
