@@ -23,6 +23,10 @@
     {
       "source": "/paid-advertising-santa-maria",
       "destination": "/paid-advertising-santa-maria.html"
+    },
+    {
+      "source": "/email-automation-analytics-santa-maria",
+      "destination": "/email-automation-analytics-santa-maria.html"
     }
   ]
 }
