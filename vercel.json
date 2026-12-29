@@ -31,6 +31,14 @@
     {
       "source": "/auto-repair-shop-marketing-santa-maria",
       "destination": "/auto-repair-shop-marketing-santa-maria.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio.html"
+    },
+    {
+      "source": "/small-business-marketing-guide-santa-maria",
+      "destination": "/small-business-marketing-guide-santa-maria.html"
     }
   ]
 }
