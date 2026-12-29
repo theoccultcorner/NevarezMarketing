@@ -43,6 +43,10 @@
     {
       "source": "/contractor-marketing-santa-maria",
       "destination": "/contractor-marketing-santa-maria.html"
+    },
+    {
+      "source": "/santa-maria-digital-marketing-report",
+      "destination": "/santa-maria-digital-marketing-report.html"
     }
   ]
 }
