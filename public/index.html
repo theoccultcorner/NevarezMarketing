@@ -195,7 +195,7 @@
     #mobile-nav li > a { color: #edf5fa; font-size: 15px; height: auto; min-height: 46px; line-height: 1.35; padding: 12px 24px; display: flex; align-items: center; }
     #mobile-nav li > a:hover, #mobile-nav li > a:focus-visible { background: #183047; color: #f6d77d; }
     #mobile-nav .drawer-brand > a { gap: 12px; font-weight: 800; padding: 22px 20px; font-size: 17px; color: #f3d889; border-bottom: 1px solid #253c4c; }
-    #mobile-nav .drawer-brand img { width: 34px; height: 40px; object-fit: contain; }
+    #mobile-nav .drawer-brand img { width: 44px; height: 50px; object-fit: contain; flex: 0 0 auto; padding: 3px; background: #080d13; border: 1px solid rgba(238, 194, 75, .55); border-radius: 9px; }
     #mobile-nav .drawer-label { padding: 18px 24px 6px; color: #6ce9ff; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     #mobile-nav li > a.drawer-book { color: #09121b; background: #f1ca61; border-radius: 99px; margin: 10px 20px; justify-content: center; font-weight: 800; }
     #email-automation-analytics { scroll-margin-top: 18px; }
@@ -528,7 +528,12 @@
       font-weight: 600;
       letter-spacing: .045em;
     }
-    .hero-brandmark img { width: 48px; height: 55px; object-fit: contain; }
+    .hero-brandmark img {
+      width: 76px; height: 84px; flex: 0 0 auto; padding: 5px; object-fit: contain;
+      border-radius: 14px; border: 1px solid rgba(238, 194, 75, .55);
+      background: radial-gradient(ellipse at 50% 45%, #17232d 0, #080d13 72%);
+      box-shadow: 0 0 18px rgba(241, 199, 91, .22);
+    }
     .hero-brandmark span { color: #f1c75b; }
     .hero-brandmark strong { color: #f8fafc; font-weight: 500; }
     .hero-feature h1 {
@@ -674,7 +679,8 @@
       .hero-feature { padding: 28px 16px 34px; }
       .hero-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "artwork"; gap: 20px; }
       .hero-display { font-size: clamp(2.55rem, 8.8vw, 4.1rem); }
-      .hero-brandmark { margin-bottom: .8rem; }
+      .hero-brandmark { margin-bottom: .8rem; gap: .8rem; }
+      .hero-brandmark img { width: 64px; height: 72px; }
       .hero-feature h1 { margin-bottom: .65rem; }
       .hero-art { aspect-ratio: 1 / 1; max-height: 475px; border-radius: 16px; }
       /* Reserve room so the entire portrait can drift independently without clipping the face or overlapping content. */
@@ -740,7 +746,7 @@
 
   <!-- Mobile Nav -->
   <ul class="sidenav" id="mobile-nav" aria-label="Mobile navigation">
-    <li class="drawer-brand"><a href="#top" class="sidenav-close"><img src="/logo-brand-150.webp" alt="Nevarez Marketing Logo" width="34" height="40"/><span>Nevarez Marketing</span></a></li>
+    <li class="drawer-brand"><a href="#top" class="sidenav-close"><img src="/logo-brand-150.webp" alt="Nevarez Marketing Logo" width="44" height="50"/><span>Nevarez Marketing</span></a></li>
     <li class="drawer-label">Services</li>
     <li><a class="sidenav-close" href="#services">All services</a></li>
     <li><a class="sidenav-close" href="/web-design-santa-maria">Web Design &amp; Development</a></li>
@@ -762,7 +768,7 @@
     <div class="hero-layout">
       <div class="hero-copy">
         <div class="hero-brandmark">
-          <img src="/logo-brand-96.webp" srcset="/logo-brand-96.webp 84w, /logo-brand-150.webp 132w" sizes="56px" alt="" width="56" height="64">
+          <img src="/logo-brand-150.webp" srcset="/logo-brand-96.webp 84w, /logo-brand-150.webp 132w" sizes="(max-width: 767px) 64px, 76px" alt="" width="76" height="84">
           <span>NEVAREZ <strong>Marketing</strong></span>
         </div>
         <h1 id="hero-heading">Digital Marketing Agency in Santa Maria, CA</h1>
