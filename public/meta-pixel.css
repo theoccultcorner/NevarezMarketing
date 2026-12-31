@@ -1,0 +1,15 @@
+#nm-privacy-controls { font: 14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:#f8f6ee; position:relative; z-index:1000; }
+#nm-privacy-controls * { box-sizing:border-box; }
+#nm-privacy-controls [hidden] { display:none !important; }
+#nm-privacy-controls button { font:inherit; cursor:pointer; border:1px solid #e6c36d; border-radius:9px; padding:8px 12px; min-height:42px; color:#f8f6ee; background:#15212a; font-weight:650; text-transform:none; letter-spacing:normal; }
+#nm-privacy-controls button:focus-visible,#nm-privacy-controls a:focus-visible { outline:3px solid #7ce8ff; outline-offset:3px; }
+#nm-privacy-controls button:disabled { opacity:.5; cursor:default; }
+#nm-privacy-controls .nm-privacy-manage { position:fixed; left:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); min-height:36px; padding:6px 10px; font-size:12px; box-shadow:0 4px 20px #0005; }
+#nm-privacy-controls .nm-privacy-panel { position:fixed; left:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); width:min(380px,calc(100vw - 24px)); max-height:calc(100dvh - 150px); overflow:auto; margin:0; padding:16px; background:#0b1520; border:1px solid #c9a849; border-radius:14px; box-shadow:0 10px 36px #0008; }
+#nm-privacy-controls strong { color:#f1d383; font-size:16px; }
+#nm-privacy-controls p { margin:7px 0; color:#f8f6ee; font:inherit; }
+#nm-privacy-controls .nm-privacy-status { font-size:12px; color:#c6d5df; }
+#nm-privacy-controls .nm-privacy-actions { display:flex; gap:8px; margin:10px 0 8px; }
+#nm-privacy-controls .nm-privacy-actions button { flex:1; }
+#nm-privacy-controls a { color:#f1d383; font-size:12px; text-decoration:underline; }
+@media(max-width:600px) { #nm-privacy-controls .nm-privacy-panel { bottom:calc(132px + env(safe-area-inset-bottom,0px)); } }
